@@ -20,16 +20,22 @@ export default {
         up: v("up"),
         down: v("down"),
         warn: v("warn"),
+        brass: v("brass"),
       },
       fontFamily: {
         sans: ["var(--font-sans)", "var(--font-sans-ext)", "system-ui", "-apple-system", "Segoe UI", "Roboto", "Arial", "sans-serif"],
         mono: ["var(--font-mono)", "ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
-        display: ["var(--font-sans)", "var(--font-sans-ext)", "system-ui", "sans-serif"],
+        display: ["var(--font-display)", "Iowan Old Style", "Georgia", "serif"],
       },
-      borderRadius: { lg: "6px", xl: "6px", "2xl": "8px", "3xl": "8px" },
-      fontSize: { "display": ["clamp(1.9rem, 3.2vw, 2.6rem)", { lineHeight: "1.15", letterSpacing: "-0.02em" }] },
+      borderRadius: { md: "8px", lg: "10px", xl: "14px", "2xl": "18px", "3xl": "24px" },
+      fontSize: {
+        "display": ["clamp(2.1rem, 3.6vw, 3.1rem)", { lineHeight: "1.06", letterSpacing: "-0.022em" }],
+        "hero": ["clamp(2.75rem, 7.4vw, 7.25rem)", { lineHeight: "0.98", letterSpacing: "-0.032em" }],
+        "h2x": ["clamp(2rem, 4.2vw, 3.5rem)", { lineHeight: "1.04", letterSpacing: "-0.024em" }],
+      },
+      transitionTimingFunction: { out: "cubic-bezier(.16,1,.3,1)", "in-out-x": "cubic-bezier(.65,0,.35,1)" },
       boxShadow: {
-        glass: "0 8px 24px -12px rgb(var(--shadow) / 0.25)",
+        glass: "0 24px 60px -32px rgb(var(--shadow) / 0.45), 0 2px 6px -2px rgb(var(--shadow) / 0.08)",
         glow: "none",
       },
       keyframes: {
@@ -39,6 +45,7 @@ export default {
         "fade-up": { from: { opacity: "0", transform: "translateY(8px)" }, to: { opacity: "1", transform: "none" } },
         float: { "0%,100%": { transform: "translateY(0)" }, "50%": { transform: "translateY(-6px)" } },
         "border-spin": { to: { "--angle": "360deg" } },
+        "page-in": { from: { opacity: "0" }, to: { opacity: "1" } },
       },
       animation: {
         shimmer: "shimmer 1.6s infinite",
@@ -46,6 +53,7 @@ export default {
         "pulse-dot": "pulse-dot 2s ease-in-out infinite",
         "fade-up": "fade-up .5s cubic-bezier(.22,1,.36,1) both",
         float: "float 6s ease-in-out infinite",
+        "page-in": "page-in .7s cubic-bezier(.16,1,.3,1) both",
       },
     },
   },

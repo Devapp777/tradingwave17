@@ -58,7 +58,7 @@ export const PriceChart = forwardRef<ChartHandle, Props>(function PriceChart({ d
       try {
         if (b.kind === "line") (main as ISeriesApi<"Area">).update({ time, value: b.c });
         else (main as ISeriesApi<"Candlestick">).update({ time, open: b.o, high: b.h, low: b.l, close: b.c });
-        volSeries.current?.update({ time, value: b.v, color: b.c >= b.o ? colors.current.accentSoft : colors.current.downSoft });
+        volSeries.current?.update({ time, value: b.v, color: b.c >= b.o ? colors.current.upSoft : colors.current.downSoft });
       } catch { /* out-of-order update */ }
     };
     return {
@@ -152,13 +152,13 @@ export const PriceChart = forwardRef<ChartHandle, Props>(function PriceChart({ d
     if (overlays.has("volume") && bars.some((b) => b.v > 0)) {
       const v = ch.addSeries(HistogramSeries, { priceFormat: { type: "volume" }, priceScaleId: "vol", lastValueVisible: false, priceLineVisible: false });
       ch.priceScale("vol").applyOptions({ scaleMargins: { top: 0.82, bottom: 0 } });
-      v.setData(bars.map((b) => ({ time: T(b.t), value: b.v, color: b.c >= b.o ? c.accentSoft : c.downSoft })));
+      v.setData(bars.map((b) => ({ time: T(b.t), value: b.v, color: b.c >= b.o ? c.upSoft : c.downSoft })));
       series.current.push(v);
       volSeries.current = v;
     }
-    if (overlays.has("ema")) line(ind[SPEC.ema]?.value, "#5ec4d8", 0, 2);
+    if (overlays.has("ema")) line(ind[SPEC.ema]?.value, "#2F7F9E", 0, 2);
     if (overlays.has("sma")) line(ind[SPEC.sma]?.value, c.accent2, 0, 2);
-    if (overlays.has("vwap")) line(ind[SPEC.vwap]?.value, "#c084fc", 0, 2, true);
+    if (overlays.has("vwap")) line(ind[SPEC.vwap]?.value, "#8C5BA8", 0, 2, true);
     if (overlays.has("bb")) { const b = ind[SPEC.bb]; line(b?.upper, "rgba(148,163,184,.8)"); line(b?.middle, "rgba(148,163,184,.5)", 0, 1, true); line(b?.lower, "rgba(148,163,184,.8)"); }
     if (overlays.has("supertrend") && ind[SPEC.supertrend]) {
       const st = ind[SPEC.supertrend];
@@ -180,7 +180,7 @@ export const PriceChart = forwardRef<ChartHandle, Props>(function PriceChart({ d
       const h = ch.addSeries(HistogramSeries, { priceLineVisible: false, lastValueVisible: false }, pane);
       h.setData(bars.map((b, i) => (m.hist?.[i] === null || m.hist?.[i] === undefined ? { time: T(b.t) } : { time: T(b.t), value: m.hist[i] as number, color: (m.hist[i] as number) >= 0 ? c.accentSoft : c.downSoft })));
       series.current.push(h);
-      line(m.macd, c.accent2, pane, 2); line(m.signal, "#5ec4d8", pane, 1);
+      line(m.macd, c.accent2, pane, 2); line(m.signal, "#2F7F9E", pane, 1);
       pane++;
     }
     const panes = ch.panes();

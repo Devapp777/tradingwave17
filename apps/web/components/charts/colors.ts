@@ -14,7 +14,7 @@ export function useChartColors() {
   function mk() {
     return {
       accent: rgb(read("accent")), accentSoft: rgb(read("accent"), 0.18), accent2: rgb(read("accent-2")),
-      up: rgb(read("up")), down: rgb(read("down")), downSoft: rgb(read("down"), 0.2),
+      up: rgb(read("up")), upSoft: rgb(read("up"), 0.22), down: rgb(read("down")), downSoft: rgb(read("down"), 0.2),
       fg: rgb(read("fg")), muted: rgb(read("muted")), line: rgb(read("line"), 0.6), bg: rgb(read("surface")),
     };
   }

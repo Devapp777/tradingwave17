@@ -8,7 +8,7 @@ const Ctx = createContext<{ theme: Theme; setTheme: (t: Theme) => void; toggle: 
 
 /* Light is the default for first-time visitors, regardless of the OS setting. Only an explicit toggle is stored.
    Runs in <head> before paint, so there is no flash of the wrong theme. */
-export const themeInitScript = `(function(){var t='light';try{var s=localStorage.getItem('tw.theme');if(s==='dark'||s==='light'){t=s}}catch(e){}var d=document.documentElement;d.classList.toggle('dark',t==='dark');d.dataset.theme=t;d.style.colorScheme=t})();`;
+export const themeInitScript = `(function(){var t='light';try{var s=localStorage.getItem('tw.theme');if(s==='dark'||s==='light'){t=s}}catch(e){}var d=document.documentElement;d.classList.add('js');d.classList.toggle('dark',t==='dark');d.dataset.theme=t;d.style.colorScheme=t})();`;
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setThemeState] = useState<Theme>("light");
