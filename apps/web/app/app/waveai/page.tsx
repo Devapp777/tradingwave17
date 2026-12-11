@@ -55,7 +55,7 @@ function AgentButton({ a, active, onClick, compact }: { a: AiAgent; active: bool
         compact ? "shrink-0 px-3 py-2" : "w-full px-3 py-2.5", active ? "text-fg" : "text-muted hover:bg-raised/60 hover:text-fg")}>
       {active && (
         <motion.span layoutId={compact ? "agent-active-m" : "agent-active"} transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 420, damping: 34 }}
-          className="absolute inset-0 rounded-[5px] bg-raised" aria-hidden />
+          className="absolute inset-0 rounded-lg bg-raised" aria-hidden />
       )}
       <span className={cn("relative grid h-8 w-8 shrink-0 place-items-center rounded-lg border transition",
         active ? "border-accent/40 bg-accent/15 text-accent" : "border-line bg-surface text-subtle group-hover:text-accent")}>

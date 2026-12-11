@@ -22,7 +22,7 @@ export const SessionChip = memo(function SessionChip({ s, showTime = true }: { s
   const tip = [`${s.name}`, `Hours (${s.tz}): ${s.hours}`, s.holiday ? `Holiday: ${s.holiday}` : null, next ? `${s.state === "open" ? "Closes" : "Opens"} ${next} local` : null,
     s.holidays_verified ? null : "Holiday calendar not loaded for this date: status uses regular hours only", s.notes].filter(Boolean).join("\n");
   return (
-    <span title={tip} className="inline-flex items-center gap-1.5 rounded-[4px] border border-line px-1.5 py-0.5 text-[11px] text-muted">
+    <span title={tip} className="inline-flex items-center gap-1.5 rounded-md border border-line px-1.5 py-0.5 text-[11px] text-muted">
       <span className={cn("h-1.5 w-1.5 rounded-full", DOT[s.state] ?? "bg-subtle")} aria-hidden />
       <span className="font-semibold text-fg">{s.id}</span>
       <span>{STATE_LABEL[s.state] ?? s.state}</span>

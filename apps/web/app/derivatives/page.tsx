@@ -15,8 +15,8 @@ const BASICS = [
 export default function Page() {
   return (
     <PageShell>
-      <PageHero eyebrow="Derivatives · NFO" title="Index futures and options: underlyings and India VIX" sub="NSE's index derivatives reference NIFTY 50, BANK NIFTY and FINNIFTY, and India VIX measures expected volatility. TradingWave charts the real underlyings; option chains need a licensed F&O feed, so we explain them instead of estimating them." />
-      <MarketBoard chart={{ defaultId: "BANKNIFTY", title: "Underlying chart", sub: "BANK NIFTY, NIFTY 50, FINNIFTY and India VIX — delayed index data." }} overview={{ only: ["india"], title: "Derivative underlyings & India VIX" }} sessions={{ regions: ["india"], title: "NFO and cash-market sessions" }} news={{ initial: "stocks", limit: 6 }}>
+      <PageHero eyebrow="Derivatives · NFO" title="Index derivatives: *the underlyings and India VIX.*" sub="NSE's index derivatives reference NIFTY 50, BANK NIFTY and FINNIFTY, and India VIX measures expected volatility. TradingWave charts the real underlyings; option chains need a licensed F&O feed, so we explain them instead of estimating them." />
+      <MarketBoard chart={{ defaultId: "BANKNIFTY", title: "Underlying chart", sub: "BANK NIFTY, NIFTY 50, FINNIFTY and India VIX, on delayed index data." }} overview={{ only: ["india"], title: "Derivative underlyings & India VIX" }} sessions={{ regions: ["india"], title: "NFO and cash-market sessions" }} news={{ initial: "stocks", limit: 6 }}>
         <Block eyebrow="Education" title="Derivatives basics" sub="General education, not advice.">
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             {BASICS.map(([t, d]) => <div key={t} className="card-premium p-5"><h3 className="font-semibold">{t}</h3><p className="mt-2 text-sm leading-relaxed text-muted">{d}</p></div>)}

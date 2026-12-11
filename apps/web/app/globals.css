@@ -65,6 +65,9 @@ body {
 }
 @layer components {
   .font-display { font-variation-settings: "opsz" 48; }
+  /* Card headings across content pages take the display serif. */
+  .card-premium h3, .card-premium > strong { font-family: var(--font-display), Georgia, serif; letter-spacing: -0.01em; }
+  .card-premium h3 { font-size: 1.2rem; font-weight: 450; line-height: 1.25; }
 }
 .num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
 code, pre, kbd, .font-mono { font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace; }

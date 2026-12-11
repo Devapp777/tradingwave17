@@ -24,8 +24,8 @@ const TickerItem = memo(function TickerItem({ id }: { id: string }) {
   const up = (q?.change ?? 0) > 0, down = (q?.change ?? 0) < 0;
   const has = q && q.price !== null;
   return (
-    <li className="flex shrink-0 items-center gap-2 px-4 py-2" title={q ? `${q.name} · ${q.source ?? "source unavailable"}${q.market ? ` · ${STATE_LABEL[q.market.state] ?? q.market.state}` : ""}` : undefined}>
-      <span className="text-[12px] font-medium text-muted">{q?.short ?? FALLBACK_NAMES[id] ?? id}</span>
+    <li className="flex shrink-0 items-center gap-2.5 px-5 py-3.5" title={q ? `${q.name} · ${q.source ?? "source unavailable"}${q.market ? ` · ${STATE_LABEL[q.market.state] ?? q.market.state}` : ""}` : undefined}>
+      <span className="text-[11.5px] font-medium uppercase tracking-[0.06em] text-muted">{q?.short ?? FALLBACK_NAMES[id] ?? id}</span>
       {has ? (
         <>
           <FlashNumber value={q.price} text={fmtPrice(q.price, q.decimals)} className="text-[13px] font-medium text-fg" />
@@ -48,7 +48,7 @@ function Strip({ hidden }: { hidden?: boolean }) {
     <ul className="flex shrink-0 items-center" aria-hidden={hidden || undefined}>
       {TICKER_GROUPS.map((g) => (
         <li key={g.label} className="flex items-center">
-          <span className="ml-4 text-[12px] font-semibold text-fg">{g.label}</span>
+          <span className="ml-8 mr-1 font-display text-[17px] italic text-accent2">{g.label}</span>
           <ul className="flex items-center divide-x divide-line">{g.ids.map((id) => <TickerItem key={id} id={id} />)}</ul>
         </li>
       ))}
@@ -60,7 +60,7 @@ export function MarketTicker() {
   useMarketSubscription(ALL);
   const dur = useMemo(() => `${ALL.length * 5.5}s`, []);
   return (
-    <section aria-label="Market ticker" className="relative border-b border-line bg-surface">
+    <section aria-label="Market ticker" className="relative border-y border-line bg-surface">
       <div className="marquee-mask overflow-hidden motion-reduce:overflow-x-auto">
         <div className="marquee-track flex w-max animate-marquee" style={{ ["--marquee-duration" as string]: dur }}>
           <Strip />

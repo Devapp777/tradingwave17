@@ -224,7 +224,7 @@ function LinkedAccount({ acc, onChange }: { acc: BrokerAccount; onChange: () => 
       <div className="flex flex-col gap-3 rounded-xl border border-line bg-raised/40 p-4 sm:flex-row sm:items-center">
         <Lock size={16} className="shrink-0 text-warn" />
         <p className="flex-1 text-xs text-muted">{acc.order_placement_reason ?? "Live trading is locked pending legal review."} Orders, modifications and cancellations are disabled for every account.</p>
-        <button className="btn-ghost" disabled aria-disabled="true" title="Locked pending legal review"><Lock size={14} /> Place order — locked</button>
+        <button className="btn-ghost" disabled aria-disabled="true" title="Locked pending legal review"><Lock size={14} /> Place order (locked)</button>
       </div>
     </div>
   );
@@ -242,7 +242,7 @@ export default function BrokersPage() {
       <div className="glass mb-6 flex flex-col gap-4 p-5 md:flex-row md:items-center">
         <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-warn/40 bg-warn/10 text-warn"><Lock size={20} /></div>
         <div className="flex-1">
-          <h2 className="font-semibold">Live trading locked — pending legal review</h2>
+          <h2 className="font-semibold">Live trading is locked pending legal review</h2>
           <p className="mt-1 text-sm text-muted">You can link an Angel One account to view funds, positions and holdings. Placing, modifying or cancelling orders stays disabled until legal and compliance review (SEBI retail algo framework, exchange algo registration, broker empanelment) is complete. Paper trading remains fully available.</p>
         </div>
         <Badge tone="warn"><ShieldCheck size={11} /> Compliance pending</Badge>
@@ -284,7 +284,7 @@ export default function BrokersPage() {
                       </a>
                     ) : (
                       <button className="btn-ghost w-full" disabled aria-disabled="true" title="Adapter not implemented yet">
-                        <PlugZap size={14} /> Connect — not yet supported
+                        <PlugZap size={14} /> Connect (not yet supported)
                       </button>
                     )}
                     <div className="flex items-center justify-center gap-1.5 text-[11px] text-subtle"><Lock size={11} /> Order placement locked</div>

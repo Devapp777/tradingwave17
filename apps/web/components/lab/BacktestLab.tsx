@@ -11,8 +11,8 @@ import { SourceLine } from "@/components/market/Status";
 
 const TF_LABEL: Record<string, string> = { "5m": "5 minutes · last 5 sessions", "15m": "15 minutes · last 5 sessions", "1h": "1 hour · last month", "1d": "Daily · last year", "1w": "Weekly · last 5 years" };
 const CHARGES: { v: ChargesModel; l: string }[] = [
-  { v: "india_equity_delivery", l: "NSE equity — delivery" }, { v: "india_equity_intraday", l: "NSE equity — intraday" },
-  { v: "india_fno_futures", l: "NSE F&O — futures" }, { v: "none", l: "No charges (non-Indian instruments)" },
+  { v: "india_equity_delivery", l: "NSE equity · delivery" }, { v: "india_equity_intraday", l: "NSE equity · intraday" },
+  { v: "india_fno_futures", l: "NSE F&O · futures" }, { v: "none", l: "No charges (non-Indian instruments)" },
 ];
 
 /** Backtests a strategy in the browser on REAL historical bars from the TradingWave data pipeline. */
@@ -105,7 +105,7 @@ export function BacktestLab({ strategies }: { strategies?: { id: string; name: s
             <div className="max-w-md">
               <Database className="mx-auto text-accent" />
               <h3 className="mt-3 text-lg font-semibold">Backtest on real market history</h3>
-              <p className="mt-2 text-sm text-muted">Daily bars cover the last year, weekly bars five years, and intraday bars the last five sessions — fetched from Yahoo Finance with CNBC and Stooq as fallbacks. No synthetic data is ever used.</p>
+              <p className="mt-2 text-sm text-muted">Daily bars cover the last year, weekly bars five years, and intraday bars the last five sessions, fetched from Yahoo Finance with CNBC and Stooq as fallbacks. No synthetic data is ever used.</p>
             </div>
           </div>
         )}

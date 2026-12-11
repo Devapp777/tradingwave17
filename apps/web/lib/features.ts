@@ -7,7 +7,7 @@ export interface Feature {
 export const FEATURES: Feature[] = [
   {
     slug: "strategy-builder", title: "Strategy builder", eyebrow: "Create", status: "Available now",
-    lead: "Write trading rules as blocks, in plain English or as JSON — all three produce the same versioned strategy, checked by a validator before it can run.",
+    lead: "Write trading rules as blocks, in plain English or as JSON. All three produce the same versioned strategy, checked by a validator before it can run.",
     appHref: "/app/strategies", appLabel: "Open Strategy Studio",
     shipped: [
       { t: "Condition blocks", d: "Drag indicator, price and value operands; compare with >, <, ≥, ≤, crosses above or crosses below; nest AND/OR groups for entry and exit." },
@@ -20,7 +20,7 @@ export const FEATURES: Feature[] = [
   },
   {
     slug: "ai-strategy", title: "Draft strategies with WaveAI", eyebrow: "Draft with WaveAI", status: "Available now",
-    lead: "Describe an idea in plain language. WaveAI drafts the rules, lists what is missing and the assumptions it made, and waits for you to confirm — it never places a trade.",
+    lead: "Describe an idea in plain language. WaveAI drafts the rules, lists what is missing and the assumptions it made, and waits for you to confirm. It never places a trade.",
     appHref: "/app/waveai", appLabel: "Open WaveAI",
     shipped: [
       { t: "Seven specialised agents", d: "Strategy builder, backtest explainer, research, analytics, risk monitor, portfolio and developer support." },
@@ -47,7 +47,7 @@ export const FEATURES: Feature[] = [
   },
   {
     slug: "paper-trading", title: "Paper Trading", eyebrow: "Rehearse", status: "Available now",
-    lead: "Deploy a strategy into a virtual account and watch it trade bar by bar — positions, orders and P&L — before a single rupee is at risk.",
+    lead: "Deploy a strategy into a virtual account and watch it trade bar by bar, with positions, orders and P&L, before a single rupee is at risk.",
     appHref: "/app/paper", appLabel: "Open paper trading",
     shipped: [
       { t: "Virtual accounts", d: "Create accounts with your chosen virtual capital; reset them whenever you like." },

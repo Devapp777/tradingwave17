@@ -5,7 +5,7 @@ export const metadata: Metadata = { title: "FAQs", description: "Answers about T
 
 const FAQ = [
   ["Is the market data live?", "Each value is labelled. Crypto streams LIVE from Coinbase (Kraken fallback). NIFTY 50, SENSEX, sector indices, all NIFTY 50 stocks, global indices, commodity futures and FX are real but DELAYED (typically ~15 minutes at the source), refreshed every 5–10 minutes during Indian market hours. Outside trading hours they show MARKET CLOSED with the last close. See Data sources & status for every provider."],
-  ["Where does the data come from?", "A scheduled job fetches each instrument through a failover chain — Yahoo Finance, then CNBC, Moneycontrol, Stooq and NSE's public pages — and publishes snapshots that this site reads. These public endpoints are unofficial, so if all of them fail the last real value is kept and marked STALE."],
+  ["Where does the data come from?", "A scheduled job fetches each instrument through a failover chain (Yahoo Finance, then CNBC, Moneycontrol, Stooq and NSE's public pages) and publishes snapshots that this site reads. These public endpoints are unofficial, so if all of them fail the last real value is kept and marked STALE."],
   ["Why do some prices show “—”?", "Because every source in the chain is unreachable right now and there is no earlier value to fall back on. We would rather show nothing than an invented number."],
   ["Can I trade live through TradingWave?", "Not yet. Live order placement is locked for every plan until the SEBI retail algo framework review, exchange approval and broker empanelment are complete, and it will be subject to eligibility. Broker accounts link read-only today."],
   ["Does TradingWave give tips or recommendations?", "No. We provide data, tools and education. WaveAI refuses requests for buy/sell advice or promised returns."],
@@ -17,7 +17,7 @@ const FAQ = [
 export default function Page() {
   return (
     <PageShell>
-      <PageHero eyebrow="FAQs" title="Frequently asked questions" />
+      <PageHero eyebrow="FAQs" title="Questions, *answered plainly.*" />
       <Block title="Answers">
         <div className="divide-y divide-line/60 rounded-2xl border border-line/60">
           {FAQ.map(([q, a]) => <details key={q} className="group p-5 open:bg-surface/50"><summary className="cursor-pointer list-none font-medium marker:hidden">{q}<span className="float-right text-accent transition group-open:rotate-45">+</span></summary><p className="mt-3 text-sm leading-relaxed text-muted">{a}</p></details>)}

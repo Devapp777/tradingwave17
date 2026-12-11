@@ -157,9 +157,9 @@ export function FreeWaveAI({ note }: { note?: string }) {
         <div className="card-premium p-4">
           <div className="mb-2 flex items-center gap-1.5 font-semibold"><ShieldCheck size={13} className="text-accent" /> Guardrails</div>
           <ul className="space-y-1.5 text-muted">
-            <li>Education only — no buy/sell/hold calls, price targets or predictions</li>
+            <li>Education only: no buy, sell or hold calls, price targets or predictions</li>
             <li>No return promises; simulated results are labelled as such</li>
-            <li>Cannot place orders — live trading is locked</li>
+            <li>Cannot place orders; live trading is locked</li>
             <li>Replies that break these rules are withheld, even mid-stream</li>
           </ul>
         </div>

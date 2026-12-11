@@ -28,7 +28,7 @@ export default function Dashboard() {
   return (
     <>
       <PageHeader eyebrow="Dashboard" title={`${greeting}${user?.full_name ? `, ${user.full_name.split(" ")[0]}` : ""}`}
-        subtitle="Your research desk at a glance — strategies, recent backtests and paper performance."
+        subtitle="Your strategies, recent backtests and paper results in one place."
         actions={<>
           <Link href="/app/waveai" className="btn-ghost"><MessageSquareText size={15} /> Ask WaveAI</Link>
           <Link href="/app/strategies/edit" className="btn-primary"><Plus size={15} /> New strategy</Link>

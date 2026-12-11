@@ -20,20 +20,20 @@ export function PricingPlans({ compact = false }: { compact?: boolean }) {
     <div>
       <div className="flex flex-wrap items-center gap-3">
         <Tabs label="Billing interval" value={interval} onChange={setInterval}
-          items={[{ id: "month", label: "Monthly" }, { id: "year", label: <>Yearly <span className="text-[12px] text-subtle">2 months free</span></> }]} />
+          items={[{ id: "month", label: "Monthly" }, { id: "year", label: <>Yearly <span className="text-[12px] opacity-60">2 months free</span></> }]} />
         {!compact && <Tabs label="Currency" value={currency} onChange={setCurrency} items={[{ id: "INR", label: "₹ INR" }, { id: "USD", label: "$ USD" }]} />}
       </div>
-      <div className="mt-6 grid gap-px overflow-hidden rounded-md border border-line bg-line md:grid-cols-2 xl:grid-cols-4">
+      <div className="mt-8 grid gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-2 xl:grid-cols-4">
         {PLANS.map((p) => {
           const amount = price(p, interval, currency);
           const monthly = interval === "year" ? perMonth(amount) : amount;
           const hot = p.code === "pro";
           return (
-            <div key={p.code} className={cn("relative flex flex-col bg-surface p-5", hot && "shadow-[inset_0_2px_0_rgb(var(--accent))]")}>
-              <div className="flex items-baseline justify-between gap-2"><div className="text-[15px] font-semibold">{p.name}</div>{hot && <span className="text-[12px] text-accent">Most chosen plan</span>}</div>
-              <p className="mt-1 min-h-[40px] text-sm text-muted">{p.tagline}</p>
-              <div className="mt-4 flex items-baseline gap-1.5">
-                <span className="num text-[1.75rem] font-semibold tracking-[-0.015em]">{money(monthly, currency)}</span>
+            <div key={p.code} className={cn("relative flex flex-col bg-surface p-6 md:p-7", hot && "bg-bg shadow-[inset_0_2px_0_rgb(var(--brass))]")}>
+              <div className="flex items-baseline justify-between gap-2"><div className="font-display text-[1.6rem] leading-none">{p.name}</div>{hot && <span className="rounded-full border border-brass/50 px-2 py-0.5 text-[11px] font-medium text-accent2">Recommended</span>}</div>
+              <p className="mt-2 min-h-[40px] text-sm text-muted">{p.tagline}</p>
+              <div className="mt-6 flex items-baseline gap-1.5">
+                <span className="num font-display text-[2.6rem] leading-none tracking-[-0.02em]">{money(monthly, currency)}</span>
                 <span className="text-sm text-muted">/ month</span>
               </div>
               <div className="mt-1 min-h-[32px] text-xs text-subtle">
@@ -42,7 +42,7 @@ export function PricingPlans({ compact = false }: { compact?: boolean }) {
                   {currency === "INR" ? <> · {money(withGst(amount), "INR", 2)} incl. 18% GST</> : " · no GST outside India"}
                 </>}
               </div>
-              <ul className="mt-5 space-y-2 border-t border-line pt-4 text-sm">
+              <ul className="mt-6 space-y-2.5 border-t border-line pt-5 text-sm">
                 {FEATURE_ORDER.map((f) => (
                   <li key={f} className="flex items-baseline justify-between gap-3">
                     <span className="text-muted">{FEATURE_LABELS[f]}</span><span className="num font-medium">{limitText(p.limits[f])}</span>
@@ -51,14 +51,14 @@ export function PricingPlans({ compact = false }: { compact?: boolean }) {
               </ul>
               {!compact && (
                 <ul className="mt-5 flex-1 space-y-2 text-sm">
-                  {p.highlights.map((h) => <li key={h} className="flex gap-2"><Check size={14} className="mt-0.5 shrink-0 text-muted" />{h}</li>)}
+                  {p.highlights.map((h) => <li key={h} className="flex gap-2.5"><Check size={14} strokeWidth={1.8} className="mt-1 shrink-0 text-accent2" />{h}</li>)}
                 </ul>
               )}
               {compact && <div className="flex-1" />}
               {p.contact_sales ? (
-                <a href="mailto:sales@tradingwave.in?subject=TradingWave%20Institutional" className="btn-ghost mt-6">Talk to sales</a>
+                <a href="mailto:sales@tradingwave.in?subject=TradingWave%20Institutional" className="btn-ghost mt-8 h-11">Talk to sales</a>
               ) : (
-                <Link href={href(p.code)} className={cn(hot ? "btn-primary" : "btn-ghost", "mt-6")}>
+                <Link href={href(p.code)} className={cn(hot ? "btn-primary" : "btn-ghost", "mt-8 h-11")}>
                   {p.code === "free" ? "Start free" : p.trial_days ? `Try ${p.name} free for ${p.trial_days} days` : `Choose ${p.name}`}
                 </Link>
               )}

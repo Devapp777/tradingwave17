@@ -58,7 +58,7 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "backtesting-pitfalls", title: "Five ways a backtest can lie", category: "Algorithmic trading", minutes: 5,
-    summary: "Look-ahead bias, overfitting, survivorship, ignored costs and unrealistic fills — and how TradingWave guards against each.",
+    summary: "Look-ahead bias, overfitting, survivorship, ignored costs and unrealistic fills, and how TradingWave guards against each.",
     body: [
       { h: "1. Look-ahead bias", p: "Using information that was not available at the time, such as a bar's close to trade at that same bar's open. TradingWave's indicators are causal: a value at bar i uses only bars up to i, and this is tested." },
       { h: "2. Overfitting", p: "Tuning parameters until the past looks perfect. Prefer few parameters, check nearby parameter values, and test on data you did not tune on." },

@@ -6,9 +6,9 @@ import { PageHero, PageShell, Block } from "@/components/site/PageShell";
 export const metadata: Metadata = { title: "About Us", description: "TradingWave builds market intelligence and systematic-trading technology for India first: honest market data, rule-based strategy tools, deterministic backtesting and risk-first automation.", alternates: { canonical: "/about/" } };
 
 const PRINCIPLES = [
-  ["Never fabricate", "Every price, headline and calendar value shows its source, status and time. When every source in a chain fails we show the last real value marked STALE, or nothing — never an invented number."],
+  ["Never fabricate", "Every price, headline and calendar value shows its source, status and time. When every source in a chain fails we show the last real value marked STALE, or nothing at all. Never an invented number."],
   ["Rules over hunches", "Strategies are written down as versioned rules that can be validated, backtested and audited."],
-  ["Reproducible by design", "The same strategy, data and settings always give the same backtest — with Indian transaction costs included."],
+  ["Reproducible by design", "The same strategy, data and settings always give the same backtest, with Indian transaction costs included."],
   ["Risk first", "Exits, sizing and account security come before features. Live execution stays locked until regulation and brokers allow it."],
   ["Education, not advice", "We explain how markets and tools work. We do not publish buy/sell calls; research will come only from SEBI-registered analysts."],
   ["India first, global next", "NSE, BSE, NFO and MCX first; other markets are added per jurisdiction after legal review."],
@@ -17,7 +17,7 @@ const PRINCIPLES = [
 export default function Page() {
   return (
     <PageShell>
-      <PageHero eyebrow="About TradingWave" title="Market data, backtesting and paper trading in one account" sub="TradingWave shows Indian and global market data with the source and status of every number. The same account lets you write trading rules, backtest them on real bars and run them with paper money before any capital is involved." />
+      <PageHero eyebrow="About TradingWave" title="Market data, backtesting and paper trading, *in one account.*" sub="TradingWave shows Indian and global market data with the source and status of every number. The same account lets you write trading rules, backtest them on real bars and run them with paper money before any capital is involved." />
       <Block eyebrow="Our principles" title="What we will and will not do">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {PRINCIPLES.map(([t, d], i) => <div key={t} className="card-premium p-6"><span className="num text-xs text-accent">{String(i + 1).padStart(2, "0")}</span><h3 className="mt-4 font-semibold tracking-tight">{t}</h3><p className="mt-2 text-sm leading-relaxed text-muted">{d}</p></div>)}

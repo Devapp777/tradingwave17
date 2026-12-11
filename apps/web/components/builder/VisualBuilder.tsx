@@ -80,7 +80,7 @@ export function VisualBuilder({ model, onChange, indicators, indicatorsError }: 
         {/* Palette */}
         <aside aria-label="Block palette" className="space-y-3">
           <div className="label">Blocks</div>
-          <p className="text-xs text-subtle">Drag a block into Entry or Exit — or use the + buttons. Keyboard: focus a handle, press Space, use arrows.</p>
+          <p className="text-xs text-subtle">Drag a block into Entry or Exit, or use the + buttons. Keyboard: focus a handle, press Space, use arrows.</p>
           <ul className="space-y-2">
             {templates.map((t) => <PaletteItem key={t.key} id={`palette:${t.key}`} label={t.label} hint={t.hint} />)}
           </ul>

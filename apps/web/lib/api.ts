@@ -546,7 +546,7 @@ export const api = {
 };
 
 export function errMsg(e: unknown): string {
-  if (e instanceof ApiUnreachableError) return "API unreachable — start the backend or check NEXT_PUBLIC_API_URL.";
+  if (e instanceof ApiUnreachableError) return "The service is not reachable right now. Browser tools still work; try again in a moment.";
   if (e instanceof Error) return e.message;
   return "Something went wrong";
 }

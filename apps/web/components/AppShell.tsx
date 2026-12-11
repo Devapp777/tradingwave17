@@ -90,19 +90,20 @@ export function AppShell({ children, admin = false }: { children: React.ReactNod
   const isActive = (href: string, exact?: boolean) => (exact ? pathname.replace(/\/$/, "") === href : pathname === href || pathname.startsWith(href + "/"));
 
   const NavList = ({ compact }: { compact: boolean }) => (
-    <nav aria-label={admin ? "Admin" : "Application"} className="flex-1 space-y-5 overflow-y-auto px-2.5 py-4">
+    <nav aria-label={admin ? "Admin" : "Application"} className="flex-1 space-y-6 overflow-y-auto px-3 py-5">
       {nav.map((g) => (
         <div key={g.group}>
-          {!compact && <div className="mb-1.5 px-2.5 text-xs font-medium text-subtle">{g.group}</div>}
+          {!compact && <div className="mb-2 px-3 text-[10.5px] font-medium uppercase tracking-[0.12em] text-subtle">{g.group}</div>}
           <ul className="space-y-0.5">
             {g.items.map((it) => {
               const active = isActive(it.href, it.exact);
               return (
                 <li key={it.href}>
                   <Link href={it.href} aria-current={active ? "page" : undefined} title={compact ? it.label : undefined}
-                    className={cn("group relative flex items-center gap-2.5 rounded-[4px] px-2.5 py-1.5 text-sm transition-colors",
-                      active ? "bg-raised font-medium text-fg" : "text-muted hover:bg-raised/60 hover:text-fg", compact && "justify-center")}>
-                                        <it.icon size={15} aria-hidden />
+                    className={cn("group relative flex items-center gap-3 rounded-lg px-3 py-2 text-[13.5px] transition-colors duration-300",
+                      active ? "bg-raised font-medium text-fg" : "text-muted hover:bg-raised/50 hover:text-fg", compact && "justify-center")}>
+                    {active && <span aria-hidden className="absolute -left-2.5 top-1/2 h-4 w-[2px] -translate-y-1/2 rounded-full bg-brass" />}
+                    <it.icon size={15} strokeWidth={1.7} aria-hidden />
                     {!compact && <span>{it.label}</span>}
                   </Link>
                 </li>
@@ -125,7 +126,7 @@ export function AppShell({ children, admin = false }: { children: React.ReactNod
       )}
       {!compact && user && !guest && (
         <div className="mb-2 flex items-center gap-2.5 px-1">
-          <div className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-raised text-xs font-semibold">
+          <div className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-fg font-display text-[15px] italic text-bg">
             {(user.full_name || user.email).slice(0, 1).toUpperCase()}
           </div>
           <div className="min-w-0">
@@ -135,9 +136,9 @@ export function AppShell({ children, admin = false }: { children: React.ReactNod
         </div>
       )}
       {!compact && plan && (
-        <Link href="/app/billing" className="mb-2 flex items-center justify-between rounded-[4px] border border-line px-2.5 py-1.5 text-xs transition-colors hover:bg-raised">
+        <Link href="/app/billing" className="mb-2 flex items-center justify-between rounded-full border border-line px-3 py-1.5 text-xs transition-colors hover:bg-raised">
           <span className="text-muted">{plan.name} plan</span>
-          {plan.code === "free" || plan.tight ? <span className="font-medium text-accent">Upgrade</span> : <span className="text-subtle">Manage</span>}
+          {plan.code === "free" || plan.tight ? <span className="font-medium text-accent2">Upgrade</span> : <span className="text-subtle">Manage</span>}
         </Link>
       )}
       {!guest && (
@@ -152,7 +153,7 @@ export function AppShell({ children, admin = false }: { children: React.ReactNod
     <div className="flex min-h-screen">
       {/* Desktop sidebar */}
       <aside className={cn("sticky top-0 hidden h-screen shrink-0 flex-col border-r border-line bg-surface transition-[width] lg:flex", collapsed ? "w-[68px]" : "w-60")}>
-        <div className={cn("flex h-14 items-center border-b border-line px-4", collapsed ? "justify-center" : "justify-between")}>
+        <div className={cn("flex h-16 items-center border-b border-line px-4", collapsed ? "justify-center" : "justify-between")}>
           {collapsed ? <Link href={guest ? "/" : "/app"} aria-label="Home"><LogoMark /></Link> : <Logo href={guest ? "/" : "/app"} />}
           {!collapsed && admin && <span className="chip">Admin</span>}
         </div>
@@ -166,9 +167,9 @@ export function AppShell({ children, admin = false }: { children: React.ReactNod
       {/* Mobile drawer */}
       {mobileOpen && (
         <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Navigation">
-          <div className="absolute inset-0 bg-black/40" onClick={() => setMobileOpen(false)} />
+          <div className="absolute inset-0 bg-[#0D1412]/45 backdrop-blur-[2px]" onClick={() => setMobileOpen(false)} />
           <aside className="absolute inset-y-0 left-0 flex w-72 flex-col border-r border-line bg-surface">
-            <div className="flex h-14 items-center justify-between border-b border-line px-4">
+            <div className="flex h-16 items-center justify-between border-b border-line px-4">
               <Logo href={guest ? "/" : "/app"} />
               <button className="btn-ghost h-9 w-9 !p-0" onClick={() => setMobileOpen(false)} aria-label="Close navigation"><X size={16} /></button>
             </div>
@@ -180,16 +181,16 @@ export function AppShell({ children, admin = false }: { children: React.ReactNod
 
       <PlanLimitToast />
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-line bg-bg px-4 md:px-6">
-          <button className="btn-ghost h-9 w-9 !p-0 lg:hidden" onClick={() => setMobileOpen(true)} aria-label="Open navigation"><Menu size={16} /></button>
+        <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-line bg-bg/85 px-4 backdrop-blur-md md:px-8">
+          <button className="btn-ghost h-10 w-10 !p-0 lg:hidden" onClick={() => setMobileOpen(true)} aria-label="Open navigation"><Menu size={16} strokeWidth={1.7} /></button>
           <div className="flex items-center gap-2 text-xs text-muted">
             <span className="inline-flex items-center gap-1.5">
               <span className={cn("h-1.5 w-1.5 rounded-full", status === "offline" ? "bg-warn" : "bg-up")} aria-hidden />
               {guest ? "Guest · browser mode" : status === "offline" ? "API offline · browser tools still work" : "Paper & research mode"}
             </span>
-            <span className="hidden text-line sm:inline" aria-hidden>|</span><span className="hidden text-warn sm:inline">Live trading locked</span>
+            <span className="hidden h-3 w-px bg-line sm:inline-block" aria-hidden /><span className="hidden items-center gap-1.5 text-warn sm:inline-flex"><span className="h-1.5 w-1.5 rounded-full bg-warn" aria-hidden />Live trading locked</span>
           </div>
-          <div className="ml-auto flex items-center gap-2"><FeedPill /><ThemeToggle /></div>
+          <div className="ml-auto flex items-center gap-2"><FeedPill className="hidden sm:inline-flex" /><ThemeToggle /></div>
         </header>
         {!guest && <ApiBanner />}
         {admin && user?.role === "admin" && !user.session_mfa && (
@@ -199,7 +200,7 @@ export function AppShell({ children, admin = false }: { children: React.ReactNod
               {user.mfa_enrolled ? "Sign out and sign in again with your authenticator code." : <>Enable MFA in <Link className="text-accent hover:underline" href="/app/settings">Settings</Link>, then sign in again.</>}</span>
           </div>
         )}
-        <main id="main" className="mx-auto w-full max-w-[1400px] flex-1 px-4 py-6 md:px-6 md:py-8">
+        <main id="main" className="mx-auto w-full max-w-[1400px] flex-1 px-4 py-8 md:px-8 md:py-10">
           {admin && user?.role !== "admin" ? (
             <div className="panel p-8 text-center">
               <Shield className="mx-auto text-warn" />
