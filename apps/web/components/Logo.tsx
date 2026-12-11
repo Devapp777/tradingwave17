@@ -1,19 +1,37 @@
 import Link from "next/link";
+import { cn } from "@/lib/format";
 
-export function LogoMark({ size = 24 }: { size?: number }) {
+/* The Tide Seal.
+   A monogram T inside a struck coin. The crossbar is exactly one wave cycle, two arcs of equal radius (8.75)
+   meeting at the stem, so the T and the wave are one gesture. A brass hairline ring makes it a seal, and a brass
+   moon sits over the trough: the tide follows the moon. Geometry is on a 40-unit grid; strokes are optically
+   weighted (stem 2.6, wave 2.2) so the bar does not look heavier than the stem at small sizes. */
+export function LogoMark({ size = 28, className }: { size?: number; className?: string }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true">
-      <rect x="0" y="0" width="32" height="32" rx="6" fill="rgb(var(--accent))" />
-      <path d="M5 19.5 C 8.5 19.5, 9.5 11, 13 11 S 17.5 22, 21 22 S 25 13.5, 27 12.5" fill="none" stroke="#FFFFFF" strokeWidth="2.6" strokeLinecap="round" />
+    <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true" className={cn("shrink-0 text-fg", className)}>
+      <circle cx="20" cy="20" r="20" fill="currentColor" />
+      {size >= 24 && <circle cx="20" cy="20" r="17.2" fill="none" stroke="rgb(var(--brass))" strokeOpacity=".6" strokeWidth=".6" />}
+      <path d="M8.5 17.5 A8.75 8.75 0 0 1 20 17.5 A8.75 8.75 0 0 0 31.5 17.5" fill="none" stroke="rgb(var(--bg))" strokeWidth="2.2" strokeLinecap="round" />
+      <path d="M20 17.5 V30.5" stroke="rgb(var(--bg))" strokeWidth="2.6" strokeLinecap="round" />
+      <circle cx="28.6" cy="10.6" r="1.65" fill="rgb(var(--brass))" />
     </svg>
   );
 }
 
-export function Logo({ href = "/" }: { href?: string }) {
+/** Wordmark: Newsreader roman + italic. The italic W is pulled in 0.02em so "gW" reads as one word. */
+export function Wordmark({ className }: { className?: string }) {
   return (
-    <Link href={href} className="inline-flex items-center gap-2" aria-label="TradingWave home">
-      <LogoMark />
-      <span className="text-[15px] font-semibold tracking-[-0.015em]">TradingWave</span>
+    <span className={cn("font-display text-[1.32rem] font-[480] leading-none tracking-[-0.012em] [font-variation-settings:'opsz'_36]", className)}>
+      Trading<em className="-ml-[0.02em] font-[430] italic">Wave</em>
+    </span>
+  );
+}
+
+export function Logo({ href = "/", className }: { href?: string; className?: string }) {
+  return (
+    <Link href={href} className={cn("group inline-flex items-center gap-2.5", className)} aria-label="TradingWave home">
+      <LogoMark size={28} className="transition-transform duration-700 ease-[cubic-bezier(.2,.8,.2,1)] group-hover:rotate-[-8deg]" />
+      <Wordmark />
     </Link>
   );
 }
